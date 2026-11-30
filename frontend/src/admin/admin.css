@@ -1,0 +1,737 @@
+/* ================= Painel administrativo ================= */
+
+.adm {
+  min-height: 100vh;
+  background: var(--areia);
+  --erro: #b42318;
+  --sucesso: #05603a;
+  --borda: #cfc8b8;
+}
+
+.adm-carregando {
+  padding: 120px var(--gutter);
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+/* ---------- topo ---------- */
+
+.adm-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--navy);
+  color: var(--areia);
+  box-shadow: 0 1px 0 rgba(212, 175, 55, 0.25);
+}
+
+.adm-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  max-width: 1100px;
+  min-height: 76px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.adm-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+
+.adm-logo .logo-nome {
+  font-size: 1.4rem;
+}
+
+.adm-logo-tag {
+  padding: 3px 10px;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  border-radius: 999px;
+  color: var(--dourado);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.adm-nav {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+}
+
+.adm-nav a {
+  padding: 10px 14px;
+  border-radius: var(--raio);
+  color: var(--areia);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.adm-nav a:hover {
+  background: rgba(244, 241, 234, 0.08);
+}
+
+.adm-nav a.active {
+  background: rgba(212, 175, 55, 0.16);
+  color: var(--dourado);
+  font-weight: 700;
+}
+
+.adm-usuario {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.9rem;
+  color: rgba(244, 241, 234, 0.85);
+}
+
+.adm-sair {
+  min-height: 40px;
+  padding: 6px 16px;
+  border: 1px solid rgba(244, 241, 234, 0.5);
+  border-radius: var(--raio);
+  background: none;
+  color: var(--areia);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.adm-sair:hover {
+  background: rgba(244, 241, 234, 0.1);
+}
+
+/* ---------- página ---------- */
+
+.adm-main {
+  padding: 48px var(--gutter) 96px;
+}
+
+.adm-pagina {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.adm-pagina-cabecalho {
+  margin-bottom: 32px;
+}
+
+.adm-pagina-cabecalho h1 {
+  font-size: clamp(2rem, 4vw, 2.6rem);
+}
+
+.adm-pagina-cabecalho h1:focus {
+  outline: none;
+}
+
+.adm-pagina-cabecalho p {
+  margin-top: 8px;
+  color: var(--texto-suave);
+}
+
+/* ---------- formulário ---------- */
+
+.adm-form {
+  display: grid;
+  gap: 24px;
+}
+
+.adm-bloco {
+  display: grid;
+  gap: 22px;
+  margin: 0;
+  padding: 28px 32px 32px;
+  border: 0;
+  border-radius: var(--raio);
+  background: var(--branco);
+  box-shadow: 0 1px 2px rgba(11, 37, 69, 0.06);
+}
+
+.adm-bloco legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.adm-bloco legend + * {
+  clear: both;
+}
+
+.adm-linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.adm-linha-3 {
+  grid-template-columns: 1.3fr 1fr 1fr;
+}
+
+.adm-campo {
+  display: grid;
+  gap: 6px;
+}
+
+.adm-campo label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--navy);
+}
+
+.adm-opcional {
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+.adm-dica {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.adm-campo input,
+.adm-campo select,
+.adm-campo textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--branco);
+  color: var(--preto);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.adm-campo textarea {
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.adm-campo input:focus,
+.adm-campo select:focus,
+.adm-campo textarea:focus {
+  border-color: var(--navy);
+  outline: 3px solid rgba(212, 175, 55, 0.55);
+  outline-offset: 0;
+}
+
+.adm-campo-erro input,
+.adm-campo-erro select,
+.adm-campo-erro textarea {
+  border-color: var(--erro);
+  border-width: 2px;
+}
+
+.adm-erro {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--erro);
+}
+
+.adm-erro::before {
+  content: '⚠ ';
+}
+
+.adm-aviso {
+  margin: -8px 0 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--dourado);
+  background: #fbf6e3;
+  font-size: 0.92rem;
+  color: #5c4a0c;
+}
+
+.adm-resumo {
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: var(--raio);
+  background: var(--areia);
+  color: var(--navy);
+}
+
+/* rádios e checkboxes em cartões grandes, fáceis de clicar */
+.adm-opcoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.adm-opcao {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.adm-opcao:has(input:checked) {
+  border-color: var(--navy);
+  background: #f3f6fa;
+  box-shadow: inset 0 0 0 1px var(--navy);
+}
+
+.adm-opcao input {
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: var(--navy);
+  flex: none;
+}
+
+.adm-opcao span {
+  display: grid;
+  gap: 2px;
+}
+
+.adm-opcao small {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+/* roteiro */
+.adm-dias {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adm-dia {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--areia-escura);
+  border-radius: var(--raio);
+  background: #fcfbf8;
+}
+
+.adm-dia-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.adm-dia-numero {
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--oceano-texto);
+}
+
+.adm-link-btn {
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: var(--erro);
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* foto */
+.adm-linha-foto {
+  grid-template-columns: 1.4fr 1fr;
+}
+
+.adm-linha-foto > div:first-child {
+  display: grid;
+  gap: 22px;
+}
+
+.adm-foto-previa {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border: 1px dashed var(--borda);
+  border-radius: var(--raio);
+  background: var(--areia);
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  overflow: hidden;
+}
+
+.adm-foto-previa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.adm-rodape-form {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 8px;
+}
+
+.adm-rodape-form .btn {
+  min-width: 220px;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- alertas ---------- */
+
+.adm-alerta {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  margin: 0 0 24px;
+  padding: 16px 20px;
+  border-radius: var(--raio);
+  background: var(--branco);
+  border-left: 3px solid var(--navy);
+}
+
+.adm-alerta-erro {
+  border-left-color: var(--erro);
+  background: #fef3f2;
+  color: var(--erro);
+  font-weight: 700;
+}
+
+.adm-sucesso {
+  padding: 48px;
+  border-radius: var(--raio);
+  border-top: 3px solid var(--dourado);
+  background: var(--branco);
+}
+
+.adm-sucesso h1 {
+  margin: 10px 0 14px;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+}
+
+.adm-sucesso > p:not(.eyebrow) {
+  max-width: 560px;
+  color: var(--texto-suave);
+}
+
+.adm-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+/* ---------- login ---------- */
+
+.adm-login {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 32px;
+  min-height: 100vh;
+  padding: 48px 16px;
+  background:
+    radial-gradient(ellipse at top, rgba(57, 127, 140, 0.35), transparent 60%),
+    var(--navy);
+}
+
+.adm-login-marca .logo-nome {
+  font-size: 2.2rem;
+}
+
+.adm-login-card {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 36px;
+  border-radius: 6px;
+  background: var(--branco);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.adm-login-card h1 {
+  font-size: 2rem;
+}
+
+.adm-login-sub {
+  margin-top: -12px;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.adm-login-card .adm-alerta {
+  margin: 0;
+}
+
+.adm-btn-largo {
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* ---------- responsivo ---------- */
+
+@media (max-width: 820px) {
+  .adm-header-inner {
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .adm-nav {
+    order: 3;
+    flex-basis: 100%;
+    margin: 0 -14px;
+    overflow-x: auto;
+  }
+
+  .adm-usuario {
+    margin-left: auto;
+  }
+
+  .adm-usuario > span {
+    display: none;
+  }
+
+  .adm-main {
+    padding-top: 32px;
+  }
+
+  .adm-bloco {
+    padding: 22px 18px 24px;
+  }
+
+  .adm-linha,
+  .adm-linha-3,
+  .adm-linha-foto,
+  .adm-opcoes {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-sucesso {
+    padding: 32px 22px;
+  }
+
+  .adm-rodape-form .btn,
+  .adm-acoes .btn {
+    width: 100%;
+  }
+}
+
+/* ================= listas e edição ================= */
+
+.adm-pagina-larga {
+  max-width: 960px;
+}
+
+.adm-cabecalho-acoes {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.adm-voltar {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  color: var(--oceano-texto);
+}
+
+.adm-alerta-ok {
+  border-left-color: var(--sucesso);
+  background: #ecfdf3;
+  color: var(--sucesso);
+  font-weight: 700;
+}
+
+.adm-busca {
+  max-width: 420px;
+  margin-bottom: 20px;
+}
+
+.adm-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--raio);
+  background: var(--branco);
+  box-shadow: 0 1px 2px rgba(11, 37, 69, 0.06);
+}
+
+.adm-saidas .adm-lista {
+  box-shadow: none;
+  border: 1px solid var(--areia-escura);
+}
+
+.adm-lista li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 22px;
+}
+
+.adm-lista li + li {
+  border-top: 1px solid var(--areia-escura);
+}
+
+.adm-lista li > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.adm-lista li > div > span {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.adm-lista-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.35rem;
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.adm-lista-titulo:hover {
+  text-decoration: underline;
+}
+
+/* a linha inteira é clicável pelo título; o "Editar" é atalho visual */
+.adm-lista-viagens li {
+  position: relative;
+}
+
+.adm-lista-viagens .adm-lista-titulo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.adm-lista-viagens li:hover {
+  background: #fcfbf8;
+}
+
+.adm-lista li > a:last-child {
+  font-weight: 700;
+  color: var(--oceano-texto);
+}
+
+.adm-selo {
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.adm-selo-publicada,
+.adm-selo-aberta {
+  background: #ecfdf3;
+  color: var(--sucesso);
+}
+
+.adm-selo-rascunho,
+.adm-selo-encerrada {
+  background: var(--areia-escura);
+  color: var(--texto-suave);
+}
+
+.adm-selo-esgotada {
+  background: #fbf6e3;
+  color: #5c4a0c;
+}
+
+.adm-saidas {
+  margin-top: 40px;
+}
+
+.adm-saidas-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.adm-saidas-cabecalho h2 {
+  font-size: 1.5rem;
+}
+
+.adm-rotulo {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--navy);
+}
+
+.adm-valor {
+  font-family: var(--fonte-titulo);
+  font-size: 1.35rem;
+  color: var(--navy);
+}
+
+@media (max-width: 820px) {
+  .adm-lista li {
+    grid-template-columns: 1fr auto;
+    padding: 16px;
+  }
+
+  .adm-lista li > a:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .adm-lista-viagens li > a:last-child {
+    display: none;
+  }
+}
+
+/* ajustes: itens do menu numa linha só (rolam de lado no celular) e títulos mais compactos */
+.adm-nav a {
+  white-space: nowrap;
+}
+
+.adm-lista-titulo {
+  line-height: 1.25;
+}
+
+/* ---------- envio de foto ---------- */
+
+.adm-enviar-foto {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.adm-enviar-foto label.btn {
+  cursor: pointer;
+}
+
+/* o input de arquivo fica escondido; o foco aparece no botão (label) */
+.adm-enviar-foto input:focus-visible + label {
+  outline: 3px solid var(--dourado);
+  outline-offset: 3px;
+}
+
+.adm-desabilitado {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.adm-progresso {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--navy);
+}

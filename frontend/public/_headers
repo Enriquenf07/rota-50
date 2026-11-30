@@ -1,0 +1,23 @@
+# Cabeçalhos do Cloudflare Pages (https://developers.cloudflare.com/pages/configuration/headers/)
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# Arquivos do build têm hash no nome: podem ficar em cache "para sempre".
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Painel e área do cliente fora do Google.
+/admin
+  X-Robots-Tag: noindex, nofollow
+/cadastro
+  X-Robots-Tag: noindex, nofollow
+/cadastro/*
+  X-Robots-Tag: noindex, nofollow
+/entrar*
+  X-Robots-Tag: noindex, nofollow
+/minha-conta
+  X-Robots-Tag: noindex, nofollow

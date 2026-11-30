@@ -1,0 +1,469 @@
+/* ================= Lista de viagens ================= */
+
+.viagens-topo {
+  padding: calc(var(--header-altura) + clamp(48px, 7vw, 88px)) 0 clamp(48px, 6vw, 72px);
+  background: var(--navy);
+  color: var(--areia);
+}
+
+.viagens-topo h1 {
+  margin: 14px 0 16px;
+  font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+  font-weight: 400;
+  color: var(--areia);
+}
+
+.viagens-topo p:not(.eyebrow) {
+  max-width: 620px;
+  font-size: 1.1rem;
+  color: rgba(244, 241, 234, 0.88);
+}
+
+.viagens-conteudo {
+  padding-top: 40px;
+  padding-bottom: clamp(80px, 10vw, 128px);
+}
+
+.filtros {
+  display: grid;
+  grid-template-columns: 2fr repeat(4, 1fr);
+  gap: 16px;
+  padding: 24px;
+  border-radius: var(--raio);
+  background: var(--branco);
+  box-shadow: 0 1px 2px rgba(11, 37, 69, 0.06);
+}
+
+.filtro {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.filtro label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.filtro input,
+.filtro select {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 1px solid #cfc8b8;
+  border-radius: var(--raio);
+  background: var(--branco);
+  font: inherit;
+  font-size: 1rem;
+  color: var(--preto);
+}
+
+.filtro input:focus,
+.filtro select:focus {
+  border-color: var(--navy);
+  outline: 3px solid rgba(212, 175, 55, 0.55);
+  outline-offset: 0;
+}
+
+.viagens-resumo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 48px;
+  margin: 28px 0 20px;
+  color: var(--texto-suave);
+}
+
+.link-btn {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--oceano-texto);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.viagens-vazio h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+.viagens-vazio-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+@media (max-width: 1080px) {
+  .filtros {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filtro-busca {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .filtros {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+}
+
+/* ================= Página da viagem ================= */
+
+.viagem-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(460px, 68vh, 720px);
+  padding: calc(var(--header-altura) + 40px) 0 clamp(40px, 6vw, 64px);
+  overflow: hidden;
+  background: var(--navy);
+  color: var(--branco);
+}
+
+.viagem-hero-carregando {
+  min-height: 60vh;
+}
+
+.viagem-hero-foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.viagem-hero-veu {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(11, 37, 69, 0.92) 0%, rgba(11, 37, 69, 0.45) 55%, rgba(11, 37, 69, 0.25) 100%);
+}
+
+.viagem-hero-conteudo {
+  position: relative;
+}
+
+.viagem-voltar {
+  display: inline-block;
+  margin-bottom: 28px;
+  color: var(--areia);
+  font-size: 0.95rem;
+}
+
+.viagem-hero h1 {
+  max-width: 18ch;
+  margin: 12px 0 20px;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  font-weight: 400;
+  color: var(--branco);
+}
+
+.viagem-fatos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.viagem-fatos li + li::before {
+  content: '·';
+  margin-right: 12px;
+  color: var(--dourado);
+}
+
+.viagem-hero-cta {
+  display: none;
+  margin-top: 28px;
+}
+
+.viagem-corpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: start;
+  padding-top: clamp(56px, 8vw, 96px);
+  padding-bottom: clamp(80px, 10vw, 128px);
+}
+
+.viagem-conteudo {
+  display: grid;
+  gap: clamp(48px, 6vw, 72px);
+}
+
+.viagem-conteudo h2 {
+  margin-bottom: 20px;
+  font-size: clamp(1.8rem, 3.4vw, 2.4rem);
+}
+
+.viagem-texto {
+  display: grid;
+  gap: 14px;
+  color: var(--texto-suave);
+}
+
+.viagem-texto-destaque {
+  font-size: 1.15rem;
+  color: var(--preto);
+}
+
+/* roteiro em linha do tempo */
+.roteiro {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roteiro li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 20px;
+  padding-bottom: 32px;
+}
+
+.roteiro li::before {
+  content: '';
+  position: absolute;
+  left: 92px;
+  top: 10px;
+  bottom: -2px;
+  width: 1px;
+  background: var(--areia-escura);
+}
+
+.roteiro li:last-child::before {
+  display: none;
+}
+
+.roteiro li::after {
+  content: '';
+  position: absolute;
+  left: 87px;
+  top: 6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--dourado);
+}
+
+.roteiro-dia {
+  padding-top: 1px;
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--oceano-texto);
+}
+
+.roteiro li > div {
+  padding-left: 28px;
+}
+
+.roteiro h3 {
+  margin-bottom: 8px;
+  font-size: 1.45rem;
+}
+
+.viagem-logistica,
+.viagem-inclusos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.viagem-logistica h2,
+.viagem-inclusos h2 {
+  font-size: 1.6rem;
+}
+
+.lista-check,
+.lista-x {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-check li,
+.lista-x li {
+  position: relative;
+  padding-left: 32px;
+}
+
+.lista-check li::before,
+.lista-x li::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+}
+
+.lista-check li::before {
+  content: '✓';
+  color: var(--oceano-texto);
+}
+
+.lista-x li::before {
+  content: '—';
+  color: var(--texto-suave);
+}
+
+.lista-x li {
+  color: var(--texto-suave);
+}
+
+/* datas e preços */
+.viagem-datas {
+  position: sticky;
+  top: calc(var(--header-altura) + 24px);
+  display: grid;
+  gap: 18px;
+  padding: 28px;
+  border-top: 3px solid var(--dourado);
+  border-radius: var(--raio);
+  background: var(--branco);
+  box-shadow: 0 1px 2px rgba(11, 37, 69, 0.06), 0 12px 32px rgba(11, 37, 69, 0.08);
+  scroll-margin-top: calc(var(--header-altura) + 16px);
+}
+
+.viagem-datas h2 {
+  font-size: 1.7rem;
+}
+
+.saidas {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.saida {
+  display: grid;
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid var(--areia-escura);
+  border-radius: var(--raio);
+}
+
+.saida .btn {
+  margin-top: 10px;
+  width: 100%;
+}
+
+.saida-datas {
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  color: var(--navy);
+}
+
+.saida-duracao,
+.saida-condicoes {
+  font-size: 0.92rem;
+  color: var(--texto-suave);
+}
+
+.saida-preco strong {
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.saida-status {
+  justify-self: start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--dourado);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.saida-esgotada {
+  background: var(--areia);
+}
+
+.saida-esgotada .saida-status {
+  background: var(--areia-escura);
+  color: var(--texto-suave);
+}
+
+.viagem-datas-nota {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.viagem-aviso {
+  padding: calc(var(--header-altura) + 96px) 0 128px;
+}
+
+.viagem-aviso .container {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+  max-width: 720px;
+}
+
+.viagem-aviso h1 {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+}
+
+.viagem-aviso p:not(.eyebrow) {
+  font-size: 1.1rem;
+  color: var(--texto-suave);
+}
+
+@media (max-width: 960px) {
+  .viagem-corpo {
+    grid-template-columns: 1fr;
+  }
+
+  .viagem-datas {
+    position: static;
+  }
+
+  .viagem-hero-cta {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .viagem-logistica,
+  .viagem-inclusos {
+    grid-template-columns: 1fr;
+  }
+
+  .roteiro li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding-left: 28px;
+  }
+
+  .roteiro li::before {
+    left: 5px;
+    top: 14px;
+  }
+
+  .roteiro li::after {
+    left: 0;
+  }
+
+  .roteiro li > div {
+    padding-left: 0;
+  }
+
+  .viagem-hero-cta {
+    width: 100%;
+  }
+}

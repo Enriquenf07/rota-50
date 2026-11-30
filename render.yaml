@@ -1,0 +1,42 @@
+# Render Blueprint — API em Go (https://render.com/docs/blueprint-spec)
+# No Render: New → Blueprint → escolha este repositório.
+# Variáveis com "sync: false" são pedidas na criação (segredos não ficam no git).
+
+services:
+  - type: web
+    name: rota50-api
+    runtime: go
+    rootDir: backend
+    # região mais próxima do Brasil disponível no Render
+    region: virginia
+    # o plano free "dorme" após 15 min sem acesso e leva ~1 min para acordar
+    plan: starter
+    buildCommand: go build -trimpath -ldflags="-s -w" -o bin/api ./cmd/api
+    startCommand: ./bin/api
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: info
+      - key: DATABASE_URL
+        sync: false
+      - key: SITE_URL
+        value: https://rota50.com.br
+      - key: CORS_ORIGINS
+        value: https://rota50.com.br,https://www.rota50.com.br
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET
+        sync: false
+      - key: R2_PUBLIC_URL
+        sync: false

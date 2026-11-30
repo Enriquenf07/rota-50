@@ -10,9 +10,15 @@ import (
 	"syscall"
 	"time"
 
+	"rota-50/backend/internal/admin"
+	"rota-50/backend/internal/auth"
+	"rota-50/backend/internal/catalogo"
+	"rota-50/backend/internal/clientes"
 	"rota-50/backend/internal/config"
 	"rota-50/backend/internal/database"
+	"rota-50/backend/internal/email"
 	"rota-50/backend/internal/server"
+	"rota-50/backend/internal/uploads"
 )
 
 func main() {
@@ -38,9 +44,43 @@ func main() {
 		os.Exit(1)
 	}
 
+	var enviador email.Enviador = email.Console{Logger: logger}
+	if cfg.ResendAPIKey != "" {
+		enviador = email.NewResend(cfg.ResendAPIKey, cfg.EmailFrom)
+	} else {
+		logger.Warn("RESEND_API_KEY não definida: e-mails serão mostrados no log, não enviados")
+	}
+
+	if cfg.R2AccessKeyID == "" {
+		logger.Warn("R2 não configurado: o painel aceita só o endereço (URL) das fotos")
+	}
+	logger.Info("origens liberadas no CORS", "origens", cfg.CORSOrigins)
+
 	srv := &http.Server{
-		Addr:              ":" + cfg.Port,
-		Handler:           server.New(logger, pool),
+		Addr: ":" + cfg.Port,
+		Handler: server.New(server.Deps{
+			Logger:   logger,
+			DB:       pool,
+			Catalogo: catalogo.NewStore(pool),
+			Auth:     &auth.Handler{Sessoes: auth.NewStore(pool), Secure: cfg.Producao(), CrossSite: cfg.CookieCrossSite},
+			Admin:    admin.NewHandler(admin.NewStore(pool)),
+			Clientes: &clientes.Handler{
+				Store:     clientes.NewStore(pool),
+				Email:     enviador,
+				SiteURL:   cfg.SiteURL,
+				Secure:    cfg.Producao(),
+				CrossSite: cfg.CookieCrossSite,
+			},
+			Uploads: uploads.NewHandler(uploads.Config{
+				AccountID:       cfg.R2AccountID,
+				AccessKeyID:     cfg.R2AccessKeyID,
+				SecretAccessKey: cfg.R2SecretAccessKey,
+				Bucket:          cfg.R2Bucket,
+				PublicURL:       cfg.R2PublicURL,
+				Endpoint:        cfg.R2Endpoint,
+			}),
+			CORSOrigins: cfg.CORSOrigins,
+		}),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       15 * time.Second,
 		WriteTimeout:      15 * time.Second,
