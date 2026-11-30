@@ -81,3 +81,12 @@ func (c Console) Enviar(_ context.Context, m Mensagem) error {
 		"para", m.Para, "assunto", m.Assunto, "texto", m.Texto)
 	return nil
 }
+
+// Indisponivel recusa todo envio. Usado em produção sem RESEND_API_KEY: o site
+// funciona, só o login de clientes (que depende de e-mail) fica fora do ar.
+// (Não usamos o Console em produção: ele escreveria links de acesso no log.)
+type Indisponivel struct{}
+
+func (Indisponivel) Enviar(context.Context, Mensagem) error {
+	return fmt.Errorf("envio de e-mail não configurado (RESEND_API_KEY)")
+}

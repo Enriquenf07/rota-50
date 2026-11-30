@@ -4,6 +4,7 @@ import (
 	"log/slog"
 	"net/http"
 	"runtime/debug"
+	"strings"
 	"time"
 
 	chimw "github.com/go-chi/chi/v5/middleware"
@@ -70,16 +71,43 @@ func NoStore(next http.Handler) http.Handler {
 // da lista. "*" não serve aqui: navegadores recusam "*" em requisições com cookie.
 // Origens fora da lista não recebem os cabeçalhos e o navegador bloqueia a
 // resposta — isso também impede outros sites de usarem a sessão do painel.
+//
+// Aceita curinga de subdomínio, útil para os previews do Cloudflare Pages:
+// "https://*.rota50.pages.dev" libera "https://abc123.rota50.pages.dev".
 func CORS(origens []string) func(http.Handler) http.Handler {
 	permitidas := make(map[string]bool, len(origens))
+	type curinga struct{ esquema, sufixo string }
+	var curingas []curinga
 	for _, o := range origens {
+		if esquema, resto, ok := strings.Cut(o, "://*."); ok {
+			curingas = append(curingas, curinga{esquema + "://", "." + resto})
+			continue
+		}
 		permitidas[o] = true
 	}
+	permitida := func(origem string) bool {
+		if permitidas[origem] {
+			return true
+		}
+		for _, c := range curingas {
+			if host, ok := strings.CutPrefix(origem, c.esquema); ok &&
+				strings.HasSuffix(host, c.sufixo) && !strings.ContainsAny(strings.TrimSuffix(host, c.sufixo), "/:@") {
+				return true
+			}
+		}
+		return false
+	}
+
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			origem := r.Header.Get("Origin")
 			w.Header().Add("Vary", "Origin")
-			if origem != "" && permitidas[origem] {
+			if origem != "" && !permitida(origem) {
+				// aparece no log do Render: mostra exatamente o que falta em CORS_ORIGINS
+				slog.Warn("CORS: origem bloqueada (adicione em CORS_ORIGINS se for o site)",
+					"origem", origem, "path", r.URL.Path)
+			}
+			if origem != "" && permitida(origem) {
 				h := w.Header()
 				h.Set("Access-Control-Allow-Origin", origem)
 				h.Set("Access-Control-Allow-Credentials", "true")

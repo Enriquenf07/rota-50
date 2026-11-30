@@ -66,9 +66,6 @@ func Load() (Config, error) {
 	if cfg.CookieCrossSite && !cfg.Producao() {
 		return cfg, errors.New("COOKIE_CROSS_SITE=true exige HTTPS (APP_ENV=production)")
 	}
-	if cfg.Producao() && cfg.ResendAPIKey == "" {
-		return cfg, errors.New("RESEND_API_KEY é obrigatória em produção (os clientes entram por link enviado por e-mail)")
-	}
 	if cfg.Producao() && !strings.HasPrefix(cfg.SiteURL, "https://") {
 		return cfg, errors.New("SITE_URL deve ser o endereço https:// do site em produção")
 	}

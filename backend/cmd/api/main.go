@@ -44,10 +44,15 @@ func main() {
 		os.Exit(1)
 	}
 
-	var enviador email.Enviador = email.Console{Logger: logger}
-	if cfg.ResendAPIKey != "" {
+	var enviador email.Enviador
+	switch {
+	case cfg.ResendAPIKey != "":
 		enviador = email.NewResend(cfg.ResendAPIKey, cfg.EmailFrom)
-	} else {
+	case cfg.Producao():
+		enviador = email.Indisponivel{}
+		logger.Error("RESEND_API_KEY não definida: o login de clientes por e-mail está indisponível")
+	default:
+		enviador = email.Console{Logger: logger}
 		logger.Warn("RESEND_API_KEY não definida: e-mails serão mostrados no log, não enviados")
 	}
 
